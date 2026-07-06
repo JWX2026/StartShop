@@ -1,0 +1,138 @@
+:root {
+  --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-fast: 0.22s;
+  --motion-normal: 0.45s;
+  --motion-slow: 0.65s;
+  --stagger-step: 70ms;
+  --stagger-cap: 8;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gridPulse {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes skeletonFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 商品网格 TransitionGroup 共用样式 */
+.grid-item-enter-active,
+.grid-item-appear-active {
+  transition:
+    opacity var(--motion-slow) var(--ease-spring),
+    transform var(--motion-slow) var(--ease-spring),
+    filter var(--motion-slow) var(--ease-spring);
+  transition-delay: var(--enter-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.grid-item-leave-active {
+  transition:
+    opacity var(--motion-fast) var(--ease-smooth),
+    transform var(--motion-fast) var(--ease-smooth),
+    filter var(--motion-fast) var(--ease-smooth);
+  position: absolute;
+  width: var(--grid-item-width, 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.grid-item-enter-from,
+.grid-item-appear-from {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.9);
+  filter: blur(8px);
+}
+
+.grid-item-leave-to {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0) scale(0.92);
+  filter: blur(4px);
+}
+
+.grid-item-move {
+  transition: transform 0.55s var(--ease-spring);
+  z-index: 1;
+}
+
+.product-grid.is-updating {
+  animation: gridPulse 0.5s var(--ease-spring);
+}
+
+.product-grid.is-updating .grid-item-move {
+  transition-duration: 0.55s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  // *,
+  // *::before,
+  // *::after {
+  //   animation-duration: 0.01ms !important;
+  //   animation-iteration-count: 1 !important;
+  //   transition-duration: 0.01ms !important;
+  // }
+
+  .grid-item-enter-from,
+  .grid-item-appear-from,
+  .grid-item-leave-to {
+    filter: none !important;
+    transform: none !important;
+  }
+}
